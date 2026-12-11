@@ -1165,6 +1165,46 @@
                 }
             }
         },
+        "/api/errors/handle/deferred": {
+            "get": {
+                "summary": "Error handler for an error raised only when the handler's result is read",
+                "operationId": "api:error-deferred",
+                "x-error-handler": "api:handle-error",
+                "tags": ["errors"],
+                "responses": {
+                    "500": {
+                        "description": "XQuery error",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/errors/handle/deferred/response": {
+            "get": {
+                "summary": "Error handler for an error raised only when the body of the handler's response map is read",
+                "operationId": "api:error-deferred-response",
+                "x-error-handler": "api:handle-error",
+                "tags": ["errors"],
+                "responses": {
+                    "500": {
+                        "description": "XQuery error",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/errors/handler/missing": {
             "get": {
                 "summary": "Lookup finds no handler function",

@@ -311,7 +311,7 @@ declare %private function router:execute-handler(
             let $response := $request-response-array?2
 
             let $fn := $lookup($base-request?config?operationId)
-            let $handler-response := if (empty($fn)) then (
+            let $handler-result := if (empty($fn)) then (
                 error(
                     $errors:OPERATION,
                     'Operation not found for operationId:"' || $base-request?config?operationId || '"',
@@ -344,6 +344,17 @@ declare %private function router:execute-handler(
             ) else (
                 $fn($request)
             )
+
+            (:
+             : eXist can return a handler's result as a DeferredFunctionCall, which
+             : runs, and raises its errors, only when the value is read. Unread, the
+             : result would only fail in router:write-response, outside of this try,
+             : so the error would no longer know the route and skip its
+             : x-error-handler. Read it here: iterating with "! ." raises the error,
+             : while count() or exists() may swallow it. (A body passed to
+             : roaster:response is already read when the response map is built.)
+             :)
+            let $handler-response := $handler-result!.
 
             return if (router:is-response-map($handler-response)) then
                 (:
