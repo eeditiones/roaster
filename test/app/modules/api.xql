@@ -10,6 +10,7 @@ import module namespace rutil = "http://e-editiones.org/roaster/util";
 import module namespace errors = "http://e-editiones.org/roaster/errors";
 import module namespace cookie = "http://e-editiones.org/roaster/cookie";
 import module namespace upload = "http://e-editiones.org/roasted/upload" at "upload.xqm";
+import module namespace deferred = "http://e-editiones.org/roasted/deferred" at "deferred.xqm";
 
 (:~
  : list of definition files to use
@@ -50,6 +51,21 @@ declare function api:error-triggered($request as map(*)) {
  :)
 declare function api:error-dynamic($request as map(*)) {
     util:eval("1 + $undefined")
+};
+
+(:~
+ : renders a page whose evaluation fails (err:FORG0001), but from the second
+ : request on eXist defers that error until the result is read, see deferred.xqm
+ :)
+declare function api:error-deferred($request as map(*)) {
+    deferred:render("outer")
+};
+
+(:~
+ : the same, as the body of a response map
+ :)
+declare function api:error-deferred-response($request as map(*)) {
+    roaster:response(200, "text/html", deferred:render("outer"))
 };
 
 (:~
