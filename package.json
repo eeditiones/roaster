@@ -20,7 +20,7 @@
   },
   "license": "GPL-3.0",
   "devDependencies": {
-    "@existdb/gulp-exist": "^6.0.0",
+    "@existdb/gulp-exist": "^7.0.0",
     "@existdb/gulp-replace-tmpl": "^1.0.4",
     "@existdb/repo-xml-changelog-generator": "^2.0.2",
     "@semantic-release/exec": "^7.1.0",
