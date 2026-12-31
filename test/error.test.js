@@ -39,6 +39,29 @@ describe('Error reporting', function () {
         })
     })
 
+    describe('deferred errors', function () {
+        // eXist can hand back a handler's result as a DeferredFunctionCall,
+        // which raises its error only when the value is read. The route's
+        // error handler must still get it, on every request: the first one
+        // fails eagerly, later ones (with a cached query) defer the error.
+        async function expectHandledOnEveryRequest(path) {
+            for (let i = 1; i <= 4; i++) {
+                const response = await util.axios.get(path, { validateStatus: () => true })
+                expect(response.status, `request ${i}`).to.equal(500)
+                expect(response.headers['content-type'], `request ${i}`).to.equal('text/html;charset=utf-8')
+                expect(response.data, `request ${i}`).to.contain('<h1>Error [err:FORG0001]</h1>')
+            }
+        }
+
+        it('calls the error handler on every request', function () {
+            return expectHandledOnEveryRequest('api/errors/handle/deferred')
+        })
+
+        it('calls the error handler on every request, for a response body', function () {
+            return expectHandledOnEveryRequest('api/errors/handle/deferred/response')
+        })
+    })
+
     describe('handler lookup', function () {
         // resolves with the error response, fails the test if the request succeeds
         async function expectError(path) {
